@@ -1,0 +1,57 @@
+{
+  "title": "¡Español! Quiz Board",
+  "rows": 5,
+  "cols": 5,
+  "categories": [
+    {
+      "name": "Vocabulario",
+      "questions": [
+        { "question": "What does the Spanish word \"perro\" mean in English?", "answer": "Dog" },
+        { "question": "What is the Spanish word for \"window\"?", "answer": "Ventana" },
+        { "question": "\"Biblioteca\" looks like \"bible\", but what does it actually mean?", "answer": "Library" },
+        { "question": "This false friend looks like \"embarrassed\" but actually means \"pregnant\".", "answer": "Embarazada" },
+        { "question": "What does \"madrugada\" mean?", "answer": "The early morning hours (after midnight, before sunrise)" }
+      ]
+    },
+    {
+      "name": "Verbos",
+      "questions": [
+        { "question": "Conjugate \"hablar\" for \"yo\" in the present tense.", "answer": "Hablo" },
+        { "question": "Spanish has two verbs that both mean \"to be.\" Name them.", "answer": "Ser and estar" },
+        { "question": "What is the preterite (past tense) form of \"ir\" for \"yo\"?", "answer": "Fui" },
+        { "question": "Fill in the blank with the right form of \"to be\": \"La biblioteca ___ cerca.\"", "answer": "Está (estar is used for location)" },
+        { "question": "What is the present subjunctive form of \"tener\" for \"yo\"?", "answer": "Tenga" }
+      ]
+    },
+    {
+      "name": "Geografía",
+      "questions": [
+        { "question": "What is the capital city of Spain?", "answer": "Madrid" },
+        { "question": "What is the capital city of Argentina?", "answer": "Buenos Aires" },
+        { "question": "Which country has the most Spanish speakers in the world?", "answer": "Mexico" },
+        { "question": "Which South American country has two capitals, La Paz and Sucre?", "answer": "Bolivia" },
+        { "question": "This is the only country in Africa where Spanish is an official language.", "answer": "Equatorial Guinea" }
+      ]
+    },
+    {
+      "name": "Cultura",
+      "questions": [
+        { "question": "This rice dish with saffron comes from Valencia, Spain.", "answer": "Paella" },
+        { "question": "This Mexican holiday on November 1–2 honors loved ones who have died.", "answer": "Día de los Muertos (Day of the Dead)" },
+        { "question": "This Spanish artist painted \"Guernica\" in 1937.", "answer": "Pablo Picasso" },
+        { "question": "Who wrote the novel \"Don Quixote\"?", "answer": "Miguel de Cervantes" },
+        { "question": "This famous basilica in Barcelona, designed by Antoni Gaudí, has been under construction since 1882.", "answer": "La Sagrada Familia" }
+      ]
+    },
+    {
+      "name": "Números y Tiempo",
+      "questions": [
+        { "question": "What number is \"quince\"?", "answer": "15" },
+        { "question": "What is the Spanish word for \"Monday\"?", "answer": "Lunes" },
+        { "question": "How do you say \"It's three o'clock\" in Spanish?", "answer": "Son las tres" },
+        { "question": "What number is \"quinientos\"?", "answer": "500" },
+        { "question": "How do you say \"the day after tomorrow\" in Spanish?", "answer": "Pasado mañana" }
+      ]
+    }
+  ]
+}

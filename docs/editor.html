@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Questions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Edit Questions</h1>
+    <div class="actions">
+      <a href="index.html" class="btn-ghost link-btn" id="back-link">← Back to game</a>
+    </div>
+  </header>
+
+  <main class="editor">
+    <section class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title">Board settings</h2>
+      <div class="settings">
+        <div class="field">
+          <label for="title">Game title</label>
+          <input id="title" class="title-input" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="cols">Columns (categories)</label>
+          <select id="cols">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rows">Rows (questions per category)</label>
+          <select id="rows">
+            <option value="3">3 (100–300 points)</option>
+            <option value="4">4 (100–400 points)</option>
+            <option value="5">5 (100–500 points)</option>
+          </select>
+        </div>
+        <div class="editor-actions">
+          <button type="button" class="btn-gold" id="save-btn">Save questions</button>
+          <button type="button" class="btn-plain" id="restore-btn">Restore built-in questions</button>
+          <button type="button" class="btn-plain" id="clear-btn">Clear all fields</button>
+        </div>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="edit-grid" id="edit-grid" aria-label="Questions"></section>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

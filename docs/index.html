@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="board-title">Quiz Board</h1>
+    <div class="actions">
+      <button id="new-game-btn" class="btn-ghost hidden" type="button">New game</button>
+      <a href="editor.html" class="btn-ghost link-btn" id="edit-link">Edit questions</a>
+    </div>
+  </header>
+
+  <!-- Step 1: enter the two players -->
+  <section id="setup" class="setup hidden" aria-labelledby="setup-title">
+    <h2 id="setup-title">Who's playing?</h2>
+    <p class="board-info" id="board-info">Loading questions…</p>
+    <form id="setup-form" novalidate>
+      <label for="p1-name">Player 1</label>
+      <input id="p1-name" maxlength="24" placeholder="Name of player 1" autocomplete="off">
+      <label for="p2-name">Player 2</label>
+      <input id="p2-name" maxlength="24" placeholder="Name of player 2" autocomplete="off">
+      <p class="error" id="setup-error" role="alert"></p>
+      <div class="buttons">
+        <button type="submit" class="btn-gold" id="start-btn">Start game</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Step 2: the board -->
+  <main id="game" class="hidden">
+    <section class="scoreboard" id="scoreboard" aria-label="Scores"></section>
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Question board"></div>
+      <p class="progress" id="progress"></p>
+    </div>
+  </main>
+
+  <!-- Question view -->
+  <div id="question-view" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="question-text">
+    <div class="meta"><span id="q-category"></span><span class="pts" id="q-points"></span></div>
+    <div class="question-text" id="question-text"></div>
+
+    <div class="answer-box hidden" id="answer-box">
+      <div class="label">Answer</div>
+      <div class="answer-text" id="answer-text"></div>
+    </div>
+
+    <div class="controls">
+      <!-- stage: question -->
+      <div id="stage-question" class="controls">
+        <button type="button" class="btn-gold" id="reveal-btn">Show answer</button>
+        <button type="button" class="btn-ghost btn-small" id="cancel-btn">Close without answering</button>
+      </div>
+
+      <!-- stage: judge -->
+      <div id="stage-judge" class="controls hidden">
+        <div class="hint">Who answered? Mark each answer correct or incorrect.</div>
+        <div class="judge" id="judge"></div>
+        <button type="button" class="btn-ghost" id="nobody-btn">Nobody got it</button>
+      </div>
+
+      <!-- stage: done -->
+      <div id="stage-done" class="controls hidden">
+        <div class="result-text" id="result-text"></div>
+        <button type="button" class="btn-gold" id="back-btn">Back to board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="final-view" class="overlay final hidden" role="dialog" aria-modal="true" aria-labelledby="final-title">
+    <h2 id="final-title"></h2>
+    <div class="standings" id="standings"></div>
+    <div class="controls" style="flex-direction:row">
+      <button type="button" class="btn-gold" id="rematch-btn">Play again</button>
+      <button type="button" class="btn-ghost" id="new-players-btn">New players</button>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

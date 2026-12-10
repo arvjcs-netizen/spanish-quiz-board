@@ -1,0 +1,14 @@
+{
+  "name": "quiz-board",
+  "version": "1.0.0",
+  "description": "A two-player Jeopardy-style quiz board game with a built-in question editor.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/e2e.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
