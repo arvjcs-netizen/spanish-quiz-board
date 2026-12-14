@@ -83,6 +83,13 @@ async function main() {
   const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-first-run'] });
   const page = await browser.newPage();
   await page.setViewport({ width: 1366, height: 820 });
+  // Lets the tests fast-forward the 1-minute answer timer instead of waiting.
+  await page.evaluateOnNewDocument(() => {
+    const realNow = Date.now.bind(Date);
+    let offset = 0;
+    Date.now = () => realNow() + offset;
+    window.__advanceTime = (ms) => { offset += ms; };
+  });
   page.on('dialog', (d) => d.accept()); // auto-confirm "are you sure?" prompts
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
@@ -153,7 +160,7 @@ async function main() {
     await click('#rules-btn');
     check(await rulesOpen(), 'Reglas opens the rules');
     check((await text('#rules-title')) === 'Reglas del juego', 'rules title is in Spanish');
-    check((await page.$$('#rules-view .rules li')).length === 8, 'all 8 rules listed');
+    check((await page.$$('#rules-view .rules li')).length === 9, 'all 9 rules listed');
     check((await text('#rules-view')).includes('Respuesta incorrecta'), 'rules text is in Spanish');
     await shot('rules-open');
     await click('#rules-close');
@@ -244,39 +251,39 @@ async function main() {
     check(!(await page.$eval('#rules-panel', (el) => el.open)), 'rules section starts folded');
     await click('#rules-panel summary');
     check(await page.$eval('#rules-panel', (el) => el.open), 'clicking opens the rules section');
-    check((await ruleRows()).length === 8, 'editor shows the 8 built-in rules');
+    check((await ruleRows()).length === 9, 'editor shows the 9 built-in rules');
     check((await page.$eval('#rules-title-input', (el) => el.value)) === 'Reglas del juego', 'rules title loaded');
     check((await page.$eval('#rule-label-0', (el) => el.value)) === 'Los jugadores', 'rule heading loaded');
 
     await fill('#rules-title-input', 'Reglas de la clase');
     await fill('#rule-text-0', 'Juegan dos equipos.');
-    await click('#rule-list .rule-row:nth-child(8) .remove');
-    check((await ruleRows()).length === 7, 'delete a rule');
+    await click('#rule-list .rule-row:nth-child(9) .remove');
+    check((await ruleRows()).length === 8, 'delete a rule');
     await click('#rule-list .rule-row:nth-child(2) .up');
     check((await page.$eval('#rule-label-0', (el) => el.value)) === 'El tablero', 'move a rule up');
     check((await page.$eval('#rule-text-1', (el) => el.value)) === 'Juegan dos equipos.', 'moved rules keep their text');
     check(await page.$eval('#rule-list .rule-row:nth-child(1) .up', (el) => el.disabled), 'first rule cannot move up');
     await click('#add-rule-btn');
-    check((await ruleRows()).length === 8, 'add a rule');
-    await page.type('#rule-label-7', 'Premio');
-    await page.type('#rule-text-7', 'El ganador elige la música.');
+    check((await ruleRows()).length === 9, 'add a rule');
+    await page.type('#rule-label-8', 'Premio');
+    await page.type('#rule-text-8', 'El ganador elige la música.');
 
     await click('#add-rule-btn');
-    await page.type('#rule-label-8', 'Sin texto');
+    await page.type('#rule-label-9', 'Sin texto');
     await click('#save-btn');
     check((await text('#status')).includes('highlighted'), 'rule with a heading but no text is refused');
-    check(await page.$eval('#rule-text-8', (el) => el.classList.contains('invalid')), 'the incomplete rule is highlighted');
-    await click('#rule-list .rule-row:nth-child(9) .remove');
+    check(await page.$eval('#rule-text-9', (el) => el.classList.contains('invalid')), 'the incomplete rule is highlighted');
+    await click('#rule-list .rule-row:nth-child(10) .remove');
     await click('#add-rule-btn'); // left completely empty: should just be dropped on save
     await fill('#rules-tip-input', '');
     await shot('editor-rules');
 
     await click('#save-btn');
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('Saved'));
-    check((await text('#status')).includes('8 rules'), 'rules saved (empty row dropped)');
-    check((await ruleRows()).length === 8, 'editor shows the rules as saved');
+    check((await text('#status')).includes('9 rules'), 'rules saved (empty row dropped)');
+    check((await ruleRows()).length === 9, 'editor shows the rules as saved');
     const savedRules = JSON.parse(fs.readFileSync(BOARD_FILE, 'utf8')).rules;
-    check(savedRules.title === 'Reglas de la clase' && savedRules.items.length === 8 && savedRules.tip === '', 'rules written to disk');
+    check(savedRules.title === 'Reglas de la clase' && savedRules.items.length === 9 && savedRules.tip === '', 'rules written to disk');
 
     await click('#back-link');
     await page.waitForSelector('#game:not(.hidden)');
@@ -285,9 +292,9 @@ async function main() {
     await click('#rules-btn');
     check((await text('#rules-title')) === 'Reglas de la clase', 'game shows the new rules title');
     const shown = await page.$$eval('#rules-list li', (els) => els.map((e) => e.textContent));
-    check(shown.length === 8, 'game shows 8 rules');
+    check(shown.length === 9, 'game shows 9 rules');
     check(shown[0].startsWith('El tablero:') && shown[1] === 'Los jugadores: Juegan dos equipos.', 'game shows edited and reordered rules');
-    check(shown[7] === 'Premio: El ganador elige la música.', 'game shows the added rule');
+    check(shown[8] === 'Premio: El ganador elige la música.', 'game shows the added rule');
     check(await page.$eval('#rules-tip', (el) => el.classList.contains('hidden')), 'empty tip is hidden');
     await shot('rules-edited');
     await click('#rules-close');
@@ -382,6 +389,64 @@ async function main() {
     await click('#rematch-btn');
     check((await score(0)) === '0' && (await page.$$('.tile:disabled')).length === 0, 'play again resets the board');
 
+    // ---------- 9b. 1-minute answer timer ----------
+    console.log('\nAnswer timer');
+    const advance = async (sec) => {
+      await page.evaluate((ms) => window.__advanceTime(ms), sec * 1000);
+      await new Promise((r) => setTimeout(r, 450));
+    };
+    const secsLeft = async () => {
+      const [m, sec] = (await text('#timer-text')).split(':').map(Number);
+      return m * 60 + sec;
+    };
+    const isHidden = (sel) => page.$eval(sel, (el) => el.classList.contains('hidden'));
+    await openTile(0, 0);
+    check(!(await isHidden('#timer')), 'timer shows when a question opens');
+    check((await secsLeft()) >= 59, 'timer starts at 1:00');
+    await shot('timer-running');
+    await advance(15);
+    let left = await secsLeft();
+    check(left >= 44 && left <= 45, `timer counts down (15 s later: ${left} s left)`);
+    await click('#timer-pause');
+    const pausedAt = await text('#timer-text');
+    await advance(20);
+    check((await text('#timer-text')) === pausedAt && (await text('#timer-pause')) === 'Resume', 'Pause stops the clock');
+    await click('#timer-pause');
+    await advance(5);
+    left = await secsLeft();
+    check(left >= 38 && left <= 40, `Resume continues where it stopped (${left} s left)`);
+    check(!(await page.$eval('#timer', (el) => el.classList.contains('warning'))), 'no warning with lots of time left');
+    await advance(32);
+    check(await page.$eval('#timer', (el) => el.classList.contains('warning')), 'turns red in the last 10 seconds');
+    await shot('timer-warning');
+    await advance(10);
+    check((await text('#timer-text')) === '0:00', 'timer stops at 0:00');
+    check(!(await isHidden('#timer-up')) && (await text('#timer-up')) === '¡Se acabó el tiempo!', "shows ¡Se acabó el tiempo! when time is up");
+    check(await isHidden('#timer-pause'), 'Pause button hidden after time is up');
+    await shot('timer-up');
+    await click('#reveal-btn');
+    check(!(await isHidden('#answer-box')) && (await isHidden('#timer')), 'answer can still be shown after time is up');
+    await click('#nobody-btn');
+    await click('#back-btn');
+
+    await openTile(0, 1);
+    check((await secsLeft()) >= 59, 'timer restarts at 1:00 for the next question');
+    await advance(10);
+    await click('#reveal-btn');
+    await advance(70);
+    check(await isHidden('#timer-up'), 'showing the answer stops the timer');
+    await click('#nobody-btn');
+    await click('#back-btn');
+
+    await openTile(0, 2);
+    await advance(30);
+    await click('#cancel-btn');
+    await advance(40);
+    await openTile(0, 2);
+    left = await secsLeft();
+    check(left >= 59 && (await isHidden('#timer-up')), 'closing a question stops the timer; reopening starts fresh');
+    await click('#cancel-btn');
+
     // ---------- 10. Restore built-in ----------
     console.log('\nRestore built-in questions');
     await page.goto(`${BASE}/editor.html`, { waitUntil: 'networkidle0' });
@@ -389,7 +454,7 @@ async function main() {
     await page.waitForFunction(() => document.getElementById('cat-0').value === 'Vocabulario');
     check(!fs.existsSync(BOARD_FILE), 'saved board removed');
     check((await page.$$('.edit-col')).length === 5, 'back to 5×5');
-    check((await page.$eval('#rules-title-input', (el) => el.value)) === 'Reglas del juego' && (await ruleRows()).length === 8,
+    check((await page.$eval('#rules-title-input', (el) => el.value)) === 'Reglas del juego' && (await ruleRows()).length === 9,
       'built-in rules restored too');
 
     // ---------- 11. API validation ----------
@@ -466,7 +531,7 @@ async function main() {
         localStorage.setItem('quizboard.customBoard', JSON.stringify(b));
       });
       await page.goto(S, { waitUntil: 'networkidle0' });
-      check((await text('#board-title')) === 'Old Save' && (await page.$$('#rules-list li')).length === 8,
+      check((await text('#board-title')) === 'Old Save' && (await page.$$('#rules-list li')).length === 9,
         'static: old saved board without rules shows the built-in rules');
     } finally {
       staticServer.close();

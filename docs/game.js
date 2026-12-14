@@ -164,6 +164,97 @@
     $('progress').textContent = `${left} of ${totalTiles()} questions left`;
   }
 
+  // ---------- answer timer ----------
+  const ANSWER_SECONDS = 60;
+  const timer = { endsAt: 0, left: ANSWER_SECONDS, id: null, paused: false };
+  let audio = null;
+
+  const fmtTime = (sec) => {
+    const s = Math.max(0, Math.ceil(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  };
+
+  function timeLeft() {
+    return timer.paused ? timer.left : Math.max(0, (timer.endsAt - Date.now()) / 1000);
+  }
+
+  function drawTimer() {
+    const left = timeLeft();
+    $('timer-text').textContent = fmtTime(left);
+    $('timer-fill').style.width = `${(left / ANSWER_SECONDS) * 100}%`;
+    $('timer').classList.toggle('warning', left <= 10);
+    return left;
+  }
+
+  function startTimer() {
+    stopTimer();
+    timer.paused = false;
+    timer.endsAt = Date.now() + ANSWER_SECONDS * 1000;
+    $('timer').classList.remove('expired', 'paused');
+    $('timer-pause').textContent = 'Pause';
+    show($('timer-pause'), true);
+    show($('timer-up'), false);
+    show($('timer'), true);
+    drawTimer();
+    timer.id = setInterval(() => {
+      if (!timer.paused && drawTimer() <= 0) timeUp();
+    }, 200);
+  }
+
+  function stopTimer() {
+    clearInterval(timer.id);
+    timer.id = null;
+  }
+
+  function timeUp() {
+    stopTimer();
+    $('timer').classList.add('expired');
+    show($('timer-pause'), false);
+    show($('timer-up'), true);
+    beep();
+  }
+
+  $('timer-pause').addEventListener('click', () => {
+    if (!timer.id) return;
+    if (timer.paused) {
+      timer.endsAt = Date.now() + timer.left * 1000;
+      timer.paused = false;
+    } else {
+      timer.left = timeLeft();
+      timer.paused = true;
+    }
+    $('timer-pause').textContent = timer.paused ? 'Resume' : 'Pause';
+    $('timer').classList.toggle('paused', timer.paused);
+    drawTimer();
+  });
+
+  // Browsers only allow sound after a click, so the audio is unlocked when a tile is clicked.
+  function unlockAudio() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+    } catch { audio = null; }
+  }
+
+  function beep() {
+    if (!audio) return;
+    try {
+      const t = audio.currentTime;
+      [0, 0.25, 0.5].forEach((delay, i) => {
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.frequency.value = i === 2 ? 523 : 784;
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        gain.gain.setValueAtTime(0.0001, t + delay);
+        gain.gain.exponentialRampToValueAtTime(0.3, t + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + delay + (i === 2 ? 0.45 : 0.2));
+        osc.start(t + delay);
+        osc.stop(t + delay + 0.5);
+      });
+    } catch { /* sound is optional */ }
+  }
+
   // ---------- question flow ----------
   function setStage(stage) {
     show($('stage-question'), stage === 'question');
@@ -182,15 +273,20 @@
     $('answer-text').textContent = q.answer;
     setStage('question');
     show($('question-view'), true);
+    unlockAudio();
+    startTimer();
     $('reveal-btn').focus();
   }
 
   $('reveal-btn').addEventListener('click', () => {
+    stopTimer();
+    show($('timer'), false);
     renderJudge();
     setStage('judge');
   });
 
   $('cancel-btn').addEventListener('click', () => {
+    stopTimer();
     current = null;
     show($('question-view'), false);
   });

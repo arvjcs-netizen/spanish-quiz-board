@@ -14,6 +14,7 @@ Then open **http://localhost:3000** in your browser. (No install is needed to pl
 
 1. Type the names of the two players and press **Start game**.
 2. Click any tile on the board to open that question.
+   - A **1-minute timer** starts right away. It turns red in the last 10 seconds, and when it reaches 0:00 it beeps and shows **¡Se acabó el tiempo!** Use **Pause / Resume** if you need to stop the clock. Showing the answer or closing the question stops the timer.
 3. Click **Show answer** to reveal the answer.
 4. Click **✓ Correct** or **✗ Incorrect** under the player who answered:
    - Correct adds the tile's points; incorrect subtracts them.

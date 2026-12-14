@@ -44,6 +44,17 @@
   <!-- Question view -->
   <div id="question-view" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="question-text">
     <div class="meta"><span id="q-category"></span><span class="pts" id="q-points"></span></div>
+
+    <!-- 1-minute answer timer -->
+    <div class="timer" id="timer">
+      <div class="timer-row">
+        <span class="timer-text" id="timer-text" role="timer" aria-label="Time left to answer">1:00</span>
+        <button type="button" class="btn-ghost btn-small" id="timer-pause">Pause</button>
+      </div>
+      <div class="timer-bar" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>
+      <div class="timer-up hidden" id="timer-up" role="alert" lang="es">¡Se acabó el tiempo!</div>
+    </div>
+
     <div class="question-text" id="question-text"></div>
 
     <div class="answer-box hidden" id="answer-box">

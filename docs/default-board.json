@@ -61,6 +61,7 @@
       { "label": "El tablero", "text": "Cada columna es una categoría. Las preguntas valen 100, 200, 300 puntos o más. ¡Cuantos más puntos, más difícil es la pregunta!" },
       { "label": "Elegir una casilla", "text": "Empieza el jugador 1. Después, el jugador que responde correctamente elige la siguiente casilla." },
       { "label": "Responder", "text": "Se lee la pregunta en voz alta. El primer jugador que levanta la mano puede responder." },
+      { "label": "Tiempo", "text": "Hay un minuto para responder cada pregunta. Cuando se acaba el tiempo, ya no se puede responder." },
       { "label": "Respuesta correcta", "text": "El jugador gana los puntos de la casilla." },
       { "label": "Respuesta incorrecta", "text": "El jugador pierde esos puntos, y el otro jugador puede intentar responder." },
       { "label": "Nadie sabe la respuesta", "text": "Nadie gana ni pierde más puntos." },
