@@ -4,7 +4,7 @@
   "cols": 5,
   "categories": [
     {
-      "name": "Vocabulario",
+      "name": "Identidad",
       "questions": [
         {
           "question": "What does the Spanish word \"perro\" mean in English?",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "Verbos",
+      "name": "Relaciones",
       "questions": [
         {
           "question": "Conjugate \"hablar\" for \"yo\" in the present tense.",
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "Geografía",
+      "name": "Hábitat",
       "questions": [
         {
           "question": "What is the capital city of Spain?",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "Cultura",
+      "name": "Horarios",
       "questions": [
         {
           "question": "This rice dish with saffron comes from Valencia, Spain.",
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "name": "Números y Tiempo",
+      "name": "Competición",
       "questions": [
         {
           "question": "What number is \"quince\"?",
