@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "repo": "arvjcs-netizen/spanish-quiz-board",
+  "branch": "main",
+  "kdf": "PBKDF2-SHA256",
+  "iterations": 600000,
+  "salt": "7AUU/kSCVIpub46o12DZCg==",
+  "iv": "/OYxI6BXnqurRAl8",
+  "lockedToken": "8su5b5Gcw4tJJCABRSewEtrXHB6BvQ+pgt5AIB+sKA5Pc7RHGfM5uzk5WBWE7nNT8aX13tVQcve2GcyFVifhViOg57qlV3hbQ7nOFWKpy/A1A+X3Y1vfrE1iZGGAdPj+59Q0Dn75AmQcQ9NH3A=="
+}
