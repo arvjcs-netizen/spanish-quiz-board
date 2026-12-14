@@ -23,6 +23,7 @@ Then open **http://localhost:3000** in your browser. (No install is needed to pl
 6. When every tile is used, the winner is shown. Choose **Play again** or **New players**.
 
 Other controls:
+- **Reglas** (top bar) shows the rules of the game in Spanish.
 - The small **−100 / +100** buttons under each score let you fix a scoring mistake.
 - **Close without answering** puts a question back if you opened the wrong tile.
 - **New game** starts over.

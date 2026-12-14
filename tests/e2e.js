@@ -114,6 +114,9 @@ async function main() {
     check((await text('#board-title')) === '¡Español! Quiz Board', 'built-in board title loads');
     check((await text('#board-info')).includes('5 categories × 5 questions'), 'shows 5×5 built-in board info');
     await shot('setup-screen');
+    await click('#rules-btn');
+    check(await page.$eval('#rules-view', (el) => !el.classList.contains('hidden')), 'rules can be opened from the name screen');
+    await click('#rules-close');
 
     await click('#start-btn');
     check((await text('#setup-error')).includes('both players'), 'requires both player names');
@@ -134,6 +137,30 @@ async function main() {
     check(names.join(',') === 'Ana,Ben', 'player names on the scoreboard');
     check((await score(0)) === '0' && (await score(1)) === '0', 'scores start at 0');
     await shot('board-start');
+
+    // ---------- Rules pop-up (Spanish) ----------
+    console.log('\nRules pop-up');
+    const rulesOpen = () => page.$eval('#rules-view', (el) => !el.classList.contains('hidden'));
+    const actions = await page.$$eval('.topbar .actions > *', (els) => els.map((e) => e.textContent.trim()));
+    check(actions.join(',') === 'Reglas,New game,Edit questions', 'Reglas button sits next to New game and Edit questions');
+    check(!(await rulesOpen()), 'rules hidden at first');
+    await click('#rules-btn');
+    check(await rulesOpen(), 'Reglas opens the rules');
+    check((await text('#rules-title')) === 'Reglas del juego', 'rules title is in Spanish');
+    check((await page.$$('#rules-view .rules li')).length === 8, 'all 8 rules listed');
+    check((await text('#rules-view')).includes('Respuesta incorrecta'), 'rules text is in Spanish');
+    await shot('rules-open');
+    await click('#rules-close');
+    check(!(await rulesOpen()), 'Cerrar closes the rules');
+    await click('#rules-btn');
+    await page.keyboard.press('Escape');
+    await new Promise((r) => setTimeout(r, 100));
+    check(!(await rulesOpen()), 'Escape closes the rules');
+    await click('#rules-btn');
+    await page.mouse.click(10, 400); // the dark area outside the card
+    await new Promise((r) => setTimeout(r, 100));
+    check(!(await rulesOpen()), 'clicking outside closes the rules');
+    check(!(await page.$eval('#game', (el) => el.classList.contains('hidden'))) && (await score(0)) === '0', 'game unchanged after viewing rules');
 
     // ---------- 3. Question: correct ----------
     console.log('\nQuestion flow — correct answer');

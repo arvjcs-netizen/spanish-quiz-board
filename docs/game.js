@@ -303,6 +303,20 @@
     showSetup(game.players.map((p) => p.name));
   });
 
+  // ---------- rules pop-up ----------
+  function setRulesOpen(open) {
+    show($('rules-view'), open);
+    (open ? $('rules-close') : $('rules-btn')).focus();
+  }
+  $('rules-btn').addEventListener('click', () => setRulesOpen(true));
+  $('rules-close').addEventListener('click', () => setRulesOpen(false));
+  $('rules-view').addEventListener('click', (e) => {
+    if (e.target === $('rules-view')) setRulesOpen(false); // click outside the card
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('rules-view').classList.contains('hidden')) setRulesOpen(false);
+  });
+
   // ---------- start ----------
   async function init() {
     try {
