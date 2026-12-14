@@ -7,20 +7,20 @@
       "name": "Identidad",
       "questions": [
         {
-          "question": "What does the Spanish word \"perro\" mean in English?",
-          "answer": "Dog"
+          "question": "¿Comó se dice \"table\" en español?",
+          "answer": "(La) Mesa"
         },
         {
-          "question": "What is the Spanish word for \"window\"?",
-          "answer": "Ventana"
+          "question": "¿De dónde es Fede?",
+          "answer": "Argentina"
         },
         {
           "question": "\"Biblioteca\" looks like \"bible\", but what does it actually mean?",
           "answer": "Library"
         },
         {
-          "question": "This false friend looks like \"embarrassed\" but actually means \"pregnant\".",
-          "answer": "Embarazada"
+          "question": "Llenar los espacios en blancos. Ella es ____ (French).",
+          "answer": "Francesa"
         },
         {
           "question": "What does \"madrugada\" mean?",
