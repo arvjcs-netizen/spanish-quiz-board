@@ -7,6 +7,10 @@
       "name": "Identidad",
       "questions": [
         {
+          "question": "¿Comó se conjuga ser en la forma de yo?",
+          "answer": "(Yo) Soy"
+        },
+        {
           "question": "¿Comó se dice \"table\" en español?",
           "answer": "(La) Mesa"
         },
@@ -15,16 +19,12 @@
           "answer": "Argentina"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
-        },
-        {
           "question": "Llenar los espacios en blancos. Ella es ____ (French).",
           "answer": "Francesa"
         },
         {
-          "question": "¿Qué significa madrugada?",
-          "answer": "Noon (o midday)"
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     },
@@ -73,8 +73,8 @@
           "answer": "TODO"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Qué significa mediodía?",
+          "answer": "Noon (o midday)"
         }
       ]
     },
