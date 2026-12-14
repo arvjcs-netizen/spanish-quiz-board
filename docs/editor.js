@@ -17,7 +17,11 @@
   let dirty = false;
 
   function setStatus(kind, message, list) {
-    const el = $('status');
+    statusIn('status', kind, message, list);
+  }
+
+  function statusIn(id, kind, message, list) {
+    const el = $(id);
     el.className = 'status' + (kind ? ` ${kind}` : '');
     el.textContent = message;
     if (list && list.length) {
@@ -301,27 +305,122 @@
     render();
   });
 
-  $('save-btn').addEventListener('click', async () => {
+  // Returns an error message if something must be filled in first, otherwise null.
+  function checkDraft() {
     const missing = highlightMissing();
-    if (missing) {
-      setStatus('err', `Please fill in the ${missing} highlighted field${missing === 1 ? '' : 's'} before saving.`);
-      return;
-    }
+    if (missing) return `Please fill in the ${missing} highlighted field${missing === 1 ? '' : 's'} first.`;
     if (!buildRules().items.length) {
       $('rules-panel').open = true;
-      setStatus('err', 'Please write at least one rule before saving.');
+      return 'Please write at least one rule first.';
+    }
+    return null;
+  }
+
+  // Saves the draft (to the server, or to this browser on GitHub Pages).
+  async function saveDraft() {
+    const data = await BoardStore.saveBoard(buildBoard());
+    dirty = false;
+    setDraftRules(data.rules); // show the rules as saved (empty rows removed)
+    return data;
+  }
+
+  $('save-btn').addEventListener('click', async () => {
+    const problem = checkDraft();
+    if (problem) {
+      setStatus('err', problem.replace('first.', 'before saving.'));
       return;
     }
     setStatus('', 'Saving…');
     try {
-      const data = await BoardStore.saveBoard(buildBoard());
-      dirty = false;
+      const data = await saveDraft();
       const where = BoardStore.isStatic() ? ' (saved in this browser)' : '';
-      setDraftRules(data.rules); // show the rules as saved (empty rows removed)
-      setStatus('ok', `Saved${where}! Your ${data.cols}×${data.rows} board and ${data.rules.items.length} rules are ready. Changing questions starts a new game; changing only the title or rules does not.`);
+      const share = BoardStore.isStatic() ? ' To show them to everyone, use Publish to GitHub below.' : '';
+      setStatus('ok', `Saved${where}! Your ${data.cols}×${data.rows} board and ${data.rules.items.length} rules are ready. Changing questions starts a new game; changing only the title or rules does not.${share}`);
     } catch (err) {
       if (err.errors) setStatus('err', 'Your changes could not be saved:', err.errors);
       else setStatus('err', `Could not save: ${err.message}`);
+    }
+  });
+
+  // ---------- publish to GitHub ----------
+  async function refreshPublishState() {
+    const key = await GitHubPublish.loadKey();
+    $('publish-btn').disabled = !key;
+    $('publish-password').disabled = !key;
+    if (key) {
+      $('gh-repo').value = $('gh-repo').value || key.repo;
+      statusIn('publish-status', '', `Publishes to github.com/${key.repo}.`);
+    } else {
+      statusIn('publish-status', '', 'Publishing is not set up yet. Open “Set up publishing” below (needs a GitHub token, one time only).');
+    }
+    return key;
+  }
+
+  $('publish-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const password = $('publish-password').value;
+    if (!password) {
+      statusIn('publish-status', 'err', 'Type the publishing password first.');
+      $('publish-password').focus();
+      return;
+    }
+    const problem = checkDraft();
+    if (problem) {
+      statusIn('publish-status', 'err', problem);
+      return;
+    }
+    $('publish-btn').disabled = true;
+    try {
+      statusIn('publish-status', '', 'Saving…');
+      await saveDraft();
+      statusIn('publish-status', '', 'Checking the password and publishing to GitHub…');
+      const result = await GitHubPublish.publishBoard(password, buildBoard());
+      $('publish-password').value = '';
+      statusIn('publish-status', 'ok', 'Published to GitHub! Everyone will see these questions and rules on the website in about a minute. ');
+      if (result.commitUrl) {
+        const link = document.createElement('a');
+        link.href = result.commitUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'See the change on GitHub';
+        $('publish-status').appendChild(link);
+      }
+    } catch (err) {
+      statusIn('publish-status', 'err', err.errors ? 'Your changes could not be saved:' : err.message, err.errors);
+      if (err.message === 'Wrong password.') $('publish-password').select();
+    } finally {
+      $('publish-btn').disabled = false;
+    }
+  });
+
+  $('gh-setup-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const repo = $('gh-repo').value.trim();
+    const token = $('gh-token').value.trim();
+    const password = $('gh-password').value;
+    const fail = (msg, field) => {
+      statusIn('gh-setup-status', 'err', msg);
+      if (field) $(field).focus();
+    };
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return fail('Type the repository as owner/name, e.g. your-name/spanish-quiz-board.', 'gh-repo');
+    if (!token) return fail('Paste the GitHub token.', 'gh-token');
+    if (password.length < 10) return fail('The password must be at least 10 characters long.', 'gh-password');
+    if (password !== $('gh-password2').value) return fail("The two passwords don't match.", 'gh-password2');
+
+    $('gh-setup-btn').disabled = true;
+    statusIn('gh-setup-status', '', 'Locking the token and saving it to GitHub…');
+    try {
+      await GitHubPublish.setUp({ repo, token, password });
+      ['gh-token', 'gh-password', 'gh-password2'].forEach((id) => { $(id).value = ''; });
+      statusIn('gh-setup-status', 'ok', 'Publishing is set up! From now on, type the password above and press Publish to GitHub.');
+      await refreshPublishState();
+      statusIn('publish-status', 'ok', 'Publishing is set up! Type the password and press Publish to GitHub.');
+      $('gh-setup').open = false;
+      $('publish-password').focus();
+    } catch (err) {
+      statusIn('gh-setup-status', 'err', err.message);
+    } finally {
+      $('gh-setup-btn').disabled = false;
     }
   });
 
@@ -360,5 +459,7 @@
     } catch (err) {
       setStatus('err', `Could not load the questions: ${err.message}`);
     }
+    $('gh-repo').value = GitHubPublish.guessRepo();
+    await refreshPublishState();
   })();
 })();

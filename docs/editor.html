@@ -47,6 +47,52 @@
       <div class="status" id="status" role="status" aria-live="polite"></div>
     </section>
 
+    <section class="panel publish-panel" id="publish-panel" aria-labelledby="publish-title">
+      <h2 id="publish-title">Publish to GitHub</h2>
+      <p class="rules-help">Saves these questions and rules to the GitHub repository, so <strong>everyone</strong> who opens the website sees them. The website updates about a minute later.</p>
+      <form id="publish-form" class="publish-row" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="publish-password">Password</label>
+          <input type="password" id="publish-password" autocomplete="current-password" placeholder="Publishing password">
+        </div>
+        <button type="submit" class="btn-gold" id="publish-btn">Publish to GitHub</button>
+      </form>
+      <div class="status" id="publish-status" role="status" aria-live="polite"></div>
+
+      <details id="gh-setup">
+        <summary>Set up publishing / change the password</summary>
+        <form id="gh-setup-form" class="gh-setup-form" autocomplete="off" novalidate>
+          <ol class="setup-steps">
+            <li>Create a <strong>fine-grained token</strong> at
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+            <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick this game's repository.</li>
+            <li>Under <strong>Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>. Generate the token and paste it below.</li>
+          </ol>
+          <div class="setup-fields">
+            <div class="field">
+              <label for="gh-repo">Repository (owner/name)</label>
+              <input id="gh-repo" placeholder="your-name/spanish-quiz-board" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="gh-token">GitHub token</label>
+              <input type="password" id="gh-token" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="gh-password">New publishing password</label>
+              <input type="password" id="gh-password" autocomplete="new-password" placeholder="At least 10 characters">
+            </div>
+            <div class="field">
+              <label for="gh-password2">Type the password again</label>
+              <input type="password" id="gh-password2" autocomplete="new-password">
+            </div>
+          </div>
+          <p class="rules-help">The token is locked with this password before it is saved in the repository. The locked file is public, so choose a strong password and don't reuse one from another site. Running setup again replaces the old token and password.</p>
+          <button type="submit" class="btn-plain" id="gh-setup-btn">Lock the token and save it to GitHub</button>
+          <div class="status" id="gh-setup-status" role="status" aria-live="polite"></div>
+        </form>
+      </details>
+    </section>
+
     <details class="panel rules-panel" id="rules-panel">
       <summary>
         <span class="summary-title">Rules (Reglas)</span>
@@ -75,6 +121,7 @@
   </main>
 
   <script src="store.js"></script>
+  <script src="publish.js"></script>
   <script src="editor.js"></script>
 </body>
 </html>

@@ -333,6 +333,19 @@ a { color: var(--gold); }
 .status.err { color: var(--bad); }
 .status ul { margin: 0.3rem 0 0; padding-left: 1.3rem; font-weight: 400; max-height: 9em; overflow: auto; }
 
+/* Publish to GitHub */
+.publish-panel > p.rules-help { margin: 0 0 0.9rem; }
+.publish-row { display: flex; gap: 0.8rem; align-items: flex-end; flex-wrap: wrap; }
+.publish-row .field input { min-width: 260px; }
+#gh-setup { margin-top: 0.8rem; }
+#gh-setup summary { cursor: pointer; color: var(--tile-blue); font-weight: 600; }
+.gh-setup-form { margin-top: 0.8rem; display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+.gh-setup-form a { color: var(--tile-blue); }
+.setup-steps { margin: 0; padding-left: 1.3rem; line-height: 1.5; color: #4a5070; font-size: 0.92rem; }
+.setup-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.8rem; width: 100%; }
+.setup-fields .field input { width: 100%; }
+.status a { color: inherit; }
+
 /* Rules editor */
 .rules-panel summary {
   cursor: pointer;

@@ -90,6 +90,28 @@ async function main() {
     Date.now = () => realNow() + offset;
     window.__advanceTime = (ms) => { offset += ms; };
   });
+  // A pretend GitHub API inside the page, so publishing can be tested without touching GitHub.
+  await page.evaluateOnNewDocument(() => {
+    const realFetch = window.fetch.bind(window);
+    const gh = { files: { 'docs/default-board.json': { sha: 'sha-board-1' } }, puts: [], token: 'test-token-123' };
+    window.__gh = gh;
+    const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+    window.fetch = async (url, opts = {}) => {
+      const u = String(url);
+      if (!u.startsWith('https://api.github.com/')) return realFetch(url, opts);
+      if ((opts.headers || {}).Authorization !== `Bearer ${gh.token}`) return reply(401, { message: 'Bad credentials' });
+      const m = new URL(u).pathname.match(/^\/repos\/([^/]+\/[^/]+)(?:\/contents\/(.+))?$/);
+      if (!m) return reply(404, { message: 'Not Found' });
+      if (!m[2]) return reply(200, { full_name: m[1], default_branch: 'main' });
+      const path = decodeURIComponent(m[2]);
+      if ((opts.method || 'GET') === 'GET') return gh.files[path] ? reply(200, { sha: gh.files[path].sha }) : reply(404, { message: 'Not Found' });
+      const body = JSON.parse(opts.body);
+      if (gh.files[path] && body.sha !== gh.files[path].sha) return reply(409, { message: 'sha mismatch' });
+      gh.puts.push({ repo: m[1], path, ...body });
+      gh.files[path] = { sha: `sha-${gh.puts.length}` };
+      return reply(200, { content: { sha: gh.files[path].sha }, commit: { html_url: `https://github.com/${m[1]}/commit/c${gh.puts.length}` } });
+    };
+  });
   page.on('dialog', (d) => d.accept()); // auto-confirm "are you sure?" prompts
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
@@ -533,6 +555,83 @@ async function main() {
       await page.goto(S, { waitUntil: 'networkidle0' });
       check((await text('#board-title')) === 'Old Save' && (await page.$$('#rules-list li')).length === 9,
         'static: old saved board without rules shows the built-in rules');
+
+      // ---------- 13. Publish to GitHub (against the pretend GitHub) ----------
+      console.log('\nPublish to GitHub');
+      await page.goto(`${S}editor.html`, { waitUntil: 'networkidle0' });
+      await page.waitForFunction(() => document.getElementById('publish-status').textContent.length > 0);
+      check((await text('#publish-status')).includes('not set up'), 'publishing starts out not set up');
+      check(await page.$eval('#publish-btn', (el) => el.disabled), 'Publish button disabled until set up');
+      await click('#gh-setup summary');
+      await fill('#gh-repo', 'test-owner/quiz');
+      await fill('#gh-token', 'test-token-123');
+      await fill('#gh-password', 'short');
+      await fill('#gh-password2', 'short');
+      await click('#gh-setup-btn');
+      check((await text('#gh-setup-status')).includes('at least 10'), 'setup refuses a short password');
+      const PASSWORD = 'correct horse 42';
+      await fill('#gh-password', PASSWORD);
+      await fill('#gh-password2', 'something else');
+      await click('#gh-setup-btn');
+      check((await text('#gh-setup-status')).includes("don't match"), "setup refuses passwords that don't match");
+      await fill('#gh-password2', PASSWORD);
+      await click('#gh-setup-btn');
+      await page.waitForFunction(() => /set up!|error|not/i.test(document.getElementById('gh-setup-status').textContent) && !document.getElementById('gh-setup-btn').disabled);
+      check((await text('#gh-setup-status')).includes('Publishing is set up'), 'setup succeeds');
+      let gh = await page.evaluate(() => window.__gh);
+      const keyPut = gh.puts[0];
+      check(gh.puts.length === 1 && keyPut.path === 'docs/publish-key.json' && keyPut.repo === 'test-owner/quiz', 'locked key saved to the repository');
+      const keyText = Buffer.from(keyPut.content, 'base64').toString('utf8');
+      check(!keyText.includes('test-token-123'), 'the token is not stored in plain text');
+      const keyFile = JSON.parse(keyText);
+      const { subtle } = require('crypto').webcrypto;
+      const unlock = async (password) => {
+        const base = await subtle.importKey('raw', Buffer.from(password), 'PBKDF2', false, ['deriveKey']);
+        const key = await subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: Buffer.from(keyFile.salt, 'base64'), iterations: keyFile.iterations },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        return Buffer.from(await subtle.decrypt({ name: 'AES-GCM', iv: Buffer.from(keyFile.iv, 'base64') }, key, Buffer.from(keyFile.lockedToken, 'base64'))).toString();
+      };
+      check((await unlock(PASSWORD)) === 'test-token-123', 'the right password unlocks the token');
+      check(await unlock('wrong password!').then(() => false, () => true), 'a wrong password cannot unlock the token');
+      check((await page.$eval('#gh-token', (el) => el.value)) === '' && !(await page.$eval('#publish-btn', (el) => el.disabled)),
+        'token field cleared and Publish enabled after setup');
+
+      await fill('#title', 'Publicado');
+      await fill('#publish-password', 'not the password');
+      await click('#publish-btn');
+      await page.waitForFunction(() => !document.getElementById('publish-btn').disabled);
+      check((await text('#publish-status')) === 'Wrong password.', 'wrong password is refused');
+      gh = await page.evaluate(() => window.__gh);
+      check(gh.puts.length === 1, 'nothing published with a wrong password');
+
+      await fill('#publish-password', PASSWORD);
+      await click('#publish-btn');
+      await page.waitForFunction(() => !document.getElementById('publish-btn').disabled);
+      check((await text('#publish-status')).includes('Published to GitHub'), 'publishing with the right password succeeds');
+      check((await page.$eval('#publish-status a', (el) => el.href)) === 'https://github.com/test-owner/quiz/commit/c2', 'link to the change on GitHub');
+      gh = await page.evaluate(() => window.__gh);
+      const boardPut = gh.puts[1];
+      const published = JSON.parse(Buffer.from(boardPut.content, 'base64').toString('utf8'));
+      check(boardPut.path === 'docs/default-board.json' && boardPut.sha === 'sha-board-1' && boardPut.branch === 'main', 'questions written to docs/default-board.json');
+      check(published.title === 'Publicado' && published.categories.length === 5 && published.rules.items.length === 9
+        && published.categories[0].questions[0].answer === 'Dog' && published.updatedAt === undefined, 'published file has the questions and rules');
+      check((await page.$eval('#publish-password', (el) => el.value)) === '', 'password field cleared after publishing');
+      check((await page.evaluate(() => JSON.parse(localStorage.getItem('quizboard.customBoard')).title)) === 'Publicado', 'publishing also saves in the browser');
+      await page.$eval('#publish-panel', (el) => el.scrollIntoView());
+      await shot('publish-done');
+
+      await page.evaluate(() => { window.__gh.token = 'revoked'; });
+      await fill('#publish-password', PASSWORD);
+      await click('#publish-btn');
+      await page.waitForFunction(() => !document.getElementById('publish-btn').disabled);
+      check((await text('#publish-status')).includes('did not accept the token'), 'explains an expired or deleted token');
+
+      await click('#rules-panel summary');
+      await fill('#rule-text-0', '');
+      await fill('#rule-label-0', 'Solo título');
+      await fill('#publish-password', PASSWORD);
+      await click('#publish-btn');
+      check((await text('#publish-status')).includes('highlighted'), 'incomplete questions/rules are not published');
     } finally {
       staticServer.close();
     }
