@@ -12,7 +12,7 @@
     <div class="actions">
       <button id="rules-btn" class="btn-ghost" type="button" aria-haspopup="dialog">Reglas</button>
       <button id="new-game-btn" class="btn-ghost hidden" type="button">New game</button>
-      <a href="editor.html" class="btn-ghost link-btn" id="edit-link">Edit questions</a>
+      <a href="editor.html" class="btn-ghost link-btn" id="edit-link">Edit questions &amp; rules</a>
     </div>
   </header>
 
@@ -87,17 +87,8 @@
   <div id="rules-view" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <div class="modal-card" lang="es">
       <h2 id="rules-title">Reglas del juego</h2>
-      <ol class="rules">
-        <li><strong>Los jugadores:</strong> Juegan dos personas. Escriban sus nombres antes de empezar.</li>
-        <li><strong>El tablero:</strong> Cada columna es una categoría. Las preguntas valen 100, 200, 300 puntos o más. ¡Cuantos más puntos, más difícil es la pregunta!</li>
-        <li><strong>Elegir una casilla:</strong> Empieza el jugador 1. Después, el jugador que responde correctamente elige la siguiente casilla.</li>
-        <li><strong>Responder:</strong> Se lee la pregunta en voz alta. El primer jugador que levanta la mano puede responder.</li>
-        <li><strong>Respuesta correcta:</strong> El jugador gana los puntos de la casilla.</li>
-        <li><strong>Respuesta incorrecta:</strong> El jugador pierde esos puntos, y el otro jugador puede intentar responder.</li>
-        <li><strong>Nadie sabe la respuesta:</strong> Nadie gana ni pierde más puntos.</li>
-        <li><strong>Fin del juego:</strong> Cuando no quedan casillas, gana el jugador con más puntos. Si los dos tienen los mismos puntos, hay un empate.</li>
-      </ol>
-      <p class="tip">Consejo: ¡intenten responder en español!</p>
+      <ol class="rules" id="rules-list"></ol>
+      <p class="tip" id="rules-tip"></p>
       <div class="modal-actions">
         <button type="button" class="btn-gold" id="rules-close">Cerrar</button>
       </div>

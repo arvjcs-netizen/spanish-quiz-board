@@ -23,27 +23,29 @@ Then open **http://localhost:3000** in your browser. (No install is needed to pl
 6. When every tile is used, the winner is shown. Choose **Play again** or **New players**.
 
 Other controls:
-- **Reglas** (top bar) shows the rules of the game in Spanish.
+- **Reglas** (top bar) shows the rules of the game in Spanish. You can change them in the editor.
 - The small **−100 / +100** buttons under each score let you fix a scoring mistake.
 - **Close without answering** puts a question back if you opened the wrong tile.
 - **New game** starts over.
 
 The game is saved in the browser, so reloading the page won't lose the scores.
 
-## Make your own questions
+## Make your own questions and rules
 
-Click **Edit questions** (or go to http://localhost:3000/editor.html):
+Click **Edit questions & rules** (or go to http://localhost:3000/editor.html):
 
 - Choose **3, 4 or 5 columns** (categories) and **3, 4 or 5 rows** (worth 100–300, 100–400 or 100–500 points).
 - Fill in the game title, each category name, and every question and correct answer.
-- Press **Save questions**. Empty fields are highlighted and must be filled in first.
-- **Restore built-in questions** brings back the Spanish set.
+- Open the **Rules (Reglas)** section to change the rules shown by the Reglas button: the pop-up title, each rule's bold heading and text, and the tip at the bottom. Use **+ Add rule**, ↑ ↓ to reorder and ✕ to delete. **Restore built-in rules** brings back the Spanish rules.
+- Press **Save all changes**. Empty fields are highlighted and must be filled in first.
+- Changing the questions starts a new game; changing only the title or rules keeps the game in progress.
+- **Restore built-in questions & rules** brings back the whole Spanish set.
 
-Saved questions are stored in `data/board.json`. The built-in set is in `docs/default-board.json`.
+Saved questions and rules are stored in `data/board.json`. The built-in set (questions and rules) is in `docs/default-board.json`.
 
 ## GitHub Pages
 
-The whole app is in the `docs/` folder, which GitHub Pages publishes as a static site. There is no Node server on Pages, so the game loads the built-in questions from `docs/default-board.json`, and questions saved in the editor are kept **in that browser only** (localStorage). To change the built-in questions everyone sees, edit `docs/default-board.json` and push.
+The whole app is in the `docs/` folder, which GitHub Pages publishes as a static site. There is no Node server on Pages, so the game loads the built-in questions from `docs/default-board.json`, and questions and rules saved in the editor are kept **in that browser only** (localStorage). To change the built-in questions or rules everyone sees, edit `docs/default-board.json` and push.
 
 ## Tests
 

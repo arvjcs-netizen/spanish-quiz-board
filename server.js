@@ -12,6 +12,7 @@ const BOARD_FILE = process.env.BOARD_FILE || path.join(__dirname, 'data', 'board
 
 const MIN_SIZE = 3;
 const MAX_SIZE = 5;
+const MAX_RULES = 15;
 const MAX_BODY = 512 * 1024;
 
 const MIME = {
@@ -81,8 +82,31 @@ function validateBoard(input) {
     return { name, questions };
   });
 
+  const rules = validateRules(input.rules, errors);
+
   if (errors.length) return { errors };
-  return { board: { title, rows, cols, categories, updatedAt: new Date().toISOString() } };
+  const board = { title, rows, cols, categories, updatedAt: new Date().toISOString() };
+  if (rules) board.rules = rules;
+  return { board };
+}
+
+// Rules are optional: without them the game shows the built-in rules.
+function validateRules(input, errors) {
+  if (input === undefined || input === null) return null;
+  const items = Array.isArray(input.items) ? input.items : [];
+  if (items.length < 1 || items.length > MAX_RULES) {
+    errors.push(`There must be between 1 and ${MAX_RULES} rules.`);
+  }
+  return {
+    title: str(input.title, 80) || 'Reglas del juego',
+    items: items.slice(0, MAX_RULES).map((item, i) => {
+      const label = str(item && item.label, 80);
+      const text = str(item && item.text, 400);
+      if (!text) errors.push(`Rule ${i + 1} needs some text.`);
+      return { label, text };
+    }),
+    tip: str(input.tip, 200),
+  };
 }
 
 function sendJson(res, status, data) {

@@ -100,6 +100,12 @@ async function main() {
     await page.click(sel);
     await new Promise((r) => setTimeout(r, 120));
   };
+  const fill = async (sel, value) => {
+    await page.$eval(sel, (el) => { el.value = ''; });
+    if (value) await page.type(sel, value);
+    else await page.$eval(sel, (el) => el.dispatchEvent(new Event('input', { bubbles: true })));
+  };
+  const ruleRows = () => page.$$('#rule-list .rule-row');
   const openTile = async (c, r) => {
     await click(`.tile[data-c="${c}"][data-r="${r}"]`);
     await page.waitForSelector('#question-view:not(.hidden)');
@@ -142,7 +148,7 @@ async function main() {
     console.log('\nRules pop-up');
     const rulesOpen = () => page.$eval('#rules-view', (el) => !el.classList.contains('hidden'));
     const actions = await page.$$eval('.topbar .actions > *', (els) => els.map((e) => e.textContent.trim()));
-    check(actions.join(',') === 'Reglas,New game,Edit questions', 'Reglas button sits next to New game and Edit questions');
+    check(actions.join(',') === 'Reglas,New game,Edit questions & rules', 'Reglas button sits next to New game and Edit questions & rules');
     check(!(await rulesOpen()), 'rules hidden at first');
     await click('#rules-btn');
     check(await rulesOpen(), 'Reglas opens the rules');
@@ -230,6 +236,61 @@ async function main() {
     check((await score(0)) === '−700' && (await score(1)) === '−100', 'scores survive a page reload');
     check((await text('#progress')) === '21 of 25 questions left', 'used tiles survive a page reload');
     await shot('board-after-reload');
+
+    // ---------- 7b. Edit the rules (mid-game) ----------
+    console.log('\nEdit the rules');
+    await click('#edit-link');
+    await page.waitForFunction(() => document.getElementById('cat-0') && document.getElementById('cat-0').value === 'Vocabulario');
+    check(!(await page.$eval('#rules-panel', (el) => el.open)), 'rules section starts folded');
+    await click('#rules-panel summary');
+    check(await page.$eval('#rules-panel', (el) => el.open), 'clicking opens the rules section');
+    check((await ruleRows()).length === 8, 'editor shows the 8 built-in rules');
+    check((await page.$eval('#rules-title-input', (el) => el.value)) === 'Reglas del juego', 'rules title loaded');
+    check((await page.$eval('#rule-label-0', (el) => el.value)) === 'Los jugadores', 'rule heading loaded');
+
+    await fill('#rules-title-input', 'Reglas de la clase');
+    await fill('#rule-text-0', 'Juegan dos equipos.');
+    await click('#rule-list .rule-row:nth-child(8) .remove');
+    check((await ruleRows()).length === 7, 'delete a rule');
+    await click('#rule-list .rule-row:nth-child(2) .up');
+    check((await page.$eval('#rule-label-0', (el) => el.value)) === 'El tablero', 'move a rule up');
+    check((await page.$eval('#rule-text-1', (el) => el.value)) === 'Juegan dos equipos.', 'moved rules keep their text');
+    check(await page.$eval('#rule-list .rule-row:nth-child(1) .up', (el) => el.disabled), 'first rule cannot move up');
+    await click('#add-rule-btn');
+    check((await ruleRows()).length === 8, 'add a rule');
+    await page.type('#rule-label-7', 'Premio');
+    await page.type('#rule-text-7', 'El ganador elige la música.');
+
+    await click('#add-rule-btn');
+    await page.type('#rule-label-8', 'Sin texto');
+    await click('#save-btn');
+    check((await text('#status')).includes('highlighted'), 'rule with a heading but no text is refused');
+    check(await page.$eval('#rule-text-8', (el) => el.classList.contains('invalid')), 'the incomplete rule is highlighted');
+    await click('#rule-list .rule-row:nth-child(9) .remove');
+    await click('#add-rule-btn'); // left completely empty: should just be dropped on save
+    await fill('#rules-tip-input', '');
+    await shot('editor-rules');
+
+    await click('#save-btn');
+    await page.waitForFunction(() => document.getElementById('status').textContent.includes('Saved'));
+    check((await text('#status')).includes('8 rules'), 'rules saved (empty row dropped)');
+    check((await ruleRows()).length === 8, 'editor shows the rules as saved');
+    const savedRules = JSON.parse(fs.readFileSync(BOARD_FILE, 'utf8')).rules;
+    check(savedRules.title === 'Reglas de la clase' && savedRules.items.length === 8 && savedRules.tip === '', 'rules written to disk');
+
+    await click('#back-link');
+    await page.waitForSelector('#game:not(.hidden)');
+    check((await score(0)) === '−700' && (await score(1)) === '−100' && (await text('#progress')) === '21 of 25 questions left',
+      'editing only the rules keeps the game in progress');
+    await click('#rules-btn');
+    check((await text('#rules-title')) === 'Reglas de la clase', 'game shows the new rules title');
+    const shown = await page.$$eval('#rules-list li', (els) => els.map((e) => e.textContent));
+    check(shown.length === 8, 'game shows 8 rules');
+    check(shown[0].startsWith('El tablero:') && shown[1] === 'Los jugadores: Juegan dos equipos.', 'game shows edited and reordered rules');
+    check(shown[7] === 'Premio: El ganador elige la música.', 'game shows the added rule');
+    check(await page.$eval('#rules-tip', (el) => el.classList.contains('hidden')), 'empty tip is hidden');
+    await shot('rules-edited');
+    await click('#rules-close');
 
     // ---------- 8. Editor ----------
     console.log('\nEditor');
@@ -328,6 +389,8 @@ async function main() {
     await page.waitForFunction(() => document.getElementById('cat-0').value === 'Vocabulario');
     check(!fs.existsSync(BOARD_FILE), 'saved board removed');
     check((await page.$$('.edit-col')).length === 5, 'back to 5×5');
+    check((await page.$eval('#rules-title-input', (el) => el.value)) === 'Reglas del juego' && (await ruleRows()).length === 8,
+      'built-in rules restored too');
 
     // ---------- 11. API validation ----------
     console.log('\nAPI validation');
@@ -337,6 +400,13 @@ async function main() {
     });
     const msgs = bad.status === 400 ? bad.body.errors.join(' ') : '';
     check(msgs.includes('Rows must be') && msgs.includes('Columns must be'), 'server rejects out-of-range grid sizes');
+    const ruleErr = await page.evaluate(async () => {
+      const b = await (await fetch('/api/board')).json();
+      b.rules = { title: 'x', items: [{ label: 'a', text: '' }] };
+      const res = await fetch('/api/board', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+      return { status: res.status, body: await res.json() };
+    });
+    check(ruleErr.status === 400 && ruleErr.body.errors.some((e) => e.includes('Rule 1')), 'server rejects a rule with no text');
     const trav = await page.evaluate(async () => (await fetch('/..%2fserver.js')).status);
     check(trav === 403 || trav === 404, 'cannot read files outside public/');
 
@@ -369,6 +439,8 @@ async function main() {
       await page.select('#rows', '3');
       await page.$eval('#title', (el) => { el.value = ''; });
       await page.type('#title', 'Pages Test');
+      await click('#rules-panel summary');
+      await fill('#rules-title-input', 'Reglas en GitHub');
       await click('#save-btn');
       await page.waitForFunction(() => document.getElementById('status').textContent.includes('Saved'));
       check((await text('#status')).includes('saved in this browser'), 'static: custom board saved');
@@ -376,6 +448,7 @@ async function main() {
       await click('#back-link');
       await page.waitForSelector('#setup:not(.hidden)');
       check((await text('#board-title')) === 'Pages Test', 'static: custom board used by the game');
+      check((await text('#rules-title')) === 'Reglas en GitHub', 'static: edited rules used by the game');
       await click('#start-btn');
       await page.waitForSelector('#game:not(.hidden)');
       check((await page.$$('.tile')).length === 9, 'static: 3×3 board');
@@ -384,6 +457,17 @@ async function main() {
       await click('#restore-btn');
       await page.waitForFunction(() => document.getElementById('title').value === '¡Español! Quiz Board');
       check((await page.$$('.edit-col')).length === 5, 'static: restore built-in works');
+
+      // A board saved before rules existed still gets the built-in rules.
+      await page.evaluate(async () => {
+        const b = await (await fetch('default-board.json')).json();
+        delete b.rules;
+        b.title = 'Old Save';
+        localStorage.setItem('quizboard.customBoard', JSON.stringify(b));
+      });
+      await page.goto(S, { waitUntil: 'networkidle0' });
+      check((await text('#board-title')) === 'Old Save' && (await page.$$('#rules-list li')).length === 8,
+        'static: old saved board without rules shows the built-in rules');
     } finally {
       staticServer.close();
     }

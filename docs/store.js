@@ -27,18 +27,28 @@ window.BoardStore = (() => {
     return null;
   }
 
+  // Boards saved before rules could be edited have none: give them the built-in rules.
+  async function withRules(board) {
+    if (board.rules && Array.isArray(board.rules.items) && board.rules.items.length) return board;
+    return { ...board, rules: (await loadDefault()).rules };
+  }
+
   async function getBoard() {
     if (mode !== 'static') {
       try {
         const board = await fetchJson('api/board');
         mode = 'server';
-        return board;
+        return withRules(board);
       } catch (err) {
         if (!err.noApi) throw err;
         mode = 'static';
       }
     }
-    return loadLocal() || loadDefault();
+    return withRules(loadLocal() || (await loadDefault()));
+  }
+
+  async function getDefaultRules() {
+    return (await loadDefault()).rules;
   }
 
   async function saveBoard(board) {
@@ -60,5 +70,5 @@ window.BoardStore = (() => {
     return loadDefault();
   }
 
-  return { getBoard, saveBoard, resetBoard, isStatic: () => mode === 'static' };
+  return { getBoard, getDefaultRules, saveBoard, resetBoard, isStatic: () => mode === 'static' };
 })();

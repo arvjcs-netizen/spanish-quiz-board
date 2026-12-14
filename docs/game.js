@@ -10,7 +10,14 @@
   // ---------- helpers ----------
   const pointsFor = (r) => (r + 1) * 100;
   const keyFor = (c, r) => `${c}-${r}`;
-  const boardStamp = (b) => b.updatedAt || 'built-in';
+  // Identifies the questions (not the title or rules), so editing only the rules
+  // doesn't wipe out a game in progress.
+  function boardStamp(b) {
+    const text = JSON.stringify([b.rows, b.cols, b.categories]);
+    let h = 5381;
+    for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+    return `q${h.toString(36)}`;
+  }
   const fmt = (n) => (n < 0 ? `−${Math.abs(n)}` : String(n));
   const totalTiles = () => board.rows * board.cols;
 
@@ -304,6 +311,24 @@
   });
 
   // ---------- rules pop-up ----------
+  function renderRules(rules) {
+    $('rules-title').textContent = rules.title || 'Reglas del juego';
+    const list = $('rules-list');
+    list.textContent = '';
+    rules.items.forEach((item) => {
+      const li = document.createElement('li');
+      if (item.label) {
+        const strong = document.createElement('strong');
+        strong.textContent = `${item.label}:`;
+        li.append(strong, ' ');
+      }
+      li.append(item.text);
+      list.appendChild(li);
+    });
+    $('rules-tip').textContent = rules.tip || '';
+    show($('rules-tip'), Boolean(rules.tip));
+  }
+
   function setRulesOpen(open) {
     show($('rules-view'), open);
     (open ? $('rules-close') : $('rules-btn')).focus();
@@ -328,6 +353,7 @@
     }
     document.title = board.title;
     $('board-title').textContent = board.title;
+    renderRules(board.rules);
 
     const saved = loadSaved();
     if (saved && saved.boardStamp === boardStamp(board)) {

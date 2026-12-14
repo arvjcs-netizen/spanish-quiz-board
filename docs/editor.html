@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edit Questions</title>
+  <title>Edit Questions &amp; Rules</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>Edit Questions</h1>
+    <h1>Edit Questions &amp; Rules</h1>
     <div class="actions">
       <a href="index.html" class="btn-ghost link-btn" id="back-link">← Back to game</a>
     </div>
@@ -39,13 +39,37 @@
           </select>
         </div>
         <div class="editor-actions">
-          <button type="button" class="btn-gold" id="save-btn">Save questions</button>
-          <button type="button" class="btn-plain" id="restore-btn">Restore built-in questions</button>
-          <button type="button" class="btn-plain" id="clear-btn">Clear all fields</button>
+          <button type="button" class="btn-gold" id="save-btn">Save all changes</button>
+          <button type="button" class="btn-plain" id="restore-btn">Restore built-in questions &amp; rules</button>
+          <button type="button" class="btn-plain" id="clear-btn">Clear all questions</button>
         </div>
       </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
     </section>
+
+    <details class="panel rules-panel" id="rules-panel">
+      <summary>
+        <span class="summary-title">Rules (Reglas)</span>
+        <span class="summary-hint">Click to edit the rules shown by the “Reglas” button in the game</span>
+      </summary>
+      <div class="rules-editor">
+        <div class="field">
+          <label for="rules-title-input">Pop-up title</label>
+          <input id="rules-title-input" class="title-input" maxlength="80" placeholder="Reglas del juego">
+        </div>
+        <p class="rules-help">Each rule has an optional <strong>bold heading</strong> and its text.</p>
+        <ol class="rule-list" id="rule-list"></ol>
+        <div class="editor-actions">
+          <button type="button" class="btn-plain" id="add-rule-btn">+ Add rule</button>
+          <button type="button" class="btn-plain" id="restore-rules-btn">Restore built-in rules</button>
+        </div>
+        <div class="field tip-field">
+          <label for="rules-tip-input">Tip at the bottom (optional)</label>
+          <input id="rules-tip-input" maxlength="200" placeholder="Leave empty for no tip">
+        </div>
+        <p class="rules-help">Press <strong>Save all changes</strong> at the top to save the rules.</p>
+      </div>
+    </details>
 
     <section class="edit-grid" id="edit-grid" aria-label="Questions"></section>
   </main>

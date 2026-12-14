@@ -303,6 +303,59 @@ a { color: var(--gold); }
 .status.err { color: var(--bad); }
 .status ul { margin: 0.3rem 0 0; padding-left: 1.3rem; font-weight: 400; max-height: 9em; overflow: auto; }
 
+/* Rules editor */
+.rules-panel summary {
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  list-style: none;
+}
+.rules-panel summary::-webkit-details-marker { display: none; }
+.rules-panel summary::before {
+  content: "▸";
+  color: var(--tile-blue);
+  font-weight: 800;
+  transition: transform 0.15s ease;
+}
+.rules-panel[open] summary::before { transform: rotate(90deg); }
+.summary-title { font-size: 1.2rem; font-weight: 700; }
+.summary-hint { color: #6a7090; font-size: 0.92rem; }
+.rules-editor { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.rules-help { margin: 0; color: #4a5070; font-size: 0.92rem; }
+.rule-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.rule-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(160px, 240px) 1fr auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8f9fe;
+}
+.rule-num { font-weight: 800; color: var(--tile-blue); padding-top: 0.45rem; text-align: right; }
+.rule-row input, .rule-row textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.55rem;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+.rule-row input { font-weight: 700; }
+.rule-row textarea { min-height: 2.6em; resize: vertical; }
+.rule-btns { display: flex; gap: 0.3rem; }
+.rule-btns button { background: #eef0fa; color: var(--ink); padding: 0.35em 0.6em; }
+.rule-btns button:hover:not(:disabled) { background: #dfe3f7; }
+.rule-btns .remove:hover:not(:disabled) { background: #fde2e2; color: var(--bad); }
+.tip-field input { width: 100%; max-width: 640px; }
+@media (max-width: 760px) {
+  .rule-row { grid-template-columns: 1.6rem 1fr; }
+  .rule-row textarea, .rule-btns { grid-column: 2; }
+}
+
 .edit-grid { display: grid; gap: 1rem; }
 .edit-col {
   background: var(--panel);
