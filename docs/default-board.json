@@ -15,16 +15,16 @@
           "answer": "Argentina"
         },
         {
-          "question": "\"Biblioteca\" looks like \"bible\", but what does it actually mean?",
-          "answer": "Library"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
           "question": "Llenar los espacios en blancos. Ella es ____ (French).",
           "answer": "Francesa"
         },
         {
-          "question": "What does \"madrugada\" mean?",
-          "answer": "The early morning hours (after midnight, before sunrise)"
+          "question": "¿Qué significa madrugada?",
+          "answer": "Noon (o midday)"
         }
       ]
     },
@@ -32,24 +32,24 @@
       "name": "Relaciones",
       "questions": [
         {
-          "question": "Conjugate \"hablar\" for \"yo\" in the present tense.",
-          "answer": "Hablo"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "Spanish has two verbs that both mean \"to be.\" Name them.",
-          "answer": "Ser and estar"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "What is the preterite (past tense) form of \"ir\" for \"yo\"?",
-          "answer": "Fui"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "Fill in the blank with the right form of \"to be\": \"La biblioteca ___ cerca.\"",
-          "answer": "Está (estar is used for location)"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "What is the present subjunctive form of \"tener\" for \"yo\"?",
-          "answer": "Tenga"
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     },
@@ -57,24 +57,24 @@
       "name": "Hábitat",
       "questions": [
         {
-          "question": "What is the capital city of Spain?",
-          "answer": "Madrid"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "What is the capital city of Argentina?",
-          "answer": "Buenos Aires"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "Which country has the most Spanish speakers in the world?",
-          "answer": "Mexico"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "Which South American country has two capitals, La Paz and Sucre?",
-          "answer": "Bolivia"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "This is the only country in Africa where Spanish is an official language.",
-          "answer": "Equatorial Guinea"
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     },
@@ -82,24 +82,24 @@
       "name": "Horarios",
       "questions": [
         {
-          "question": "This rice dish with saffron comes from Valencia, Spain.",
-          "answer": "Paella"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "This Mexican holiday on November 1–2 honors loved ones who have died.",
-          "answer": "Día de los Muertos (Day of the Dead)"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "This Spanish artist painted \"Guernica\" in 1937.",
-          "answer": "Pablo Picasso"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "Who wrote the novel \"Don Quixote\"?",
-          "answer": "Miguel de Cervantes"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "This famous basilica in Barcelona, designed by Antoni Gaudí, has been under construction since 1882.",
-          "answer": "La Sagrada Familia"
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     },
@@ -107,24 +107,24 @@
       "name": "Competición",
       "questions": [
         {
-          "question": "What number is \"quince\"?",
-          "answer": "15"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "What is the Spanish word for \"Monday\"?",
-          "answer": "Lunes"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "How do you say \"It's three o'clock\" in Spanish?",
-          "answer": "Son las tres"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "What number is \"quinientos\"?",
-          "answer": "500"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "How do you say \"the day after tomorrow\" in Spanish?",
-          "answer": "Pasado mañana"
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     }
