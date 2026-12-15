@@ -155,6 +155,10 @@
       {
         "label": "Respuesta incorrecta",
         "text": "El jugador pierde los puntos, y el otro jugador puede responder."
+      },
+      {
+        "label": "Suerte",
+        "text": "¡Es muy importante tener mucha suerte!"
       }
     ],
     "tip": ""
