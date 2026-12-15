@@ -107,24 +107,24 @@
       "name": "Competición",
       "questions": [
         {
-          "question": "¿Qué significa 'Fútbol'\"?",
-          "answer": "Soccer / Football (not american)"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "¿Comó se dice 'I play baseball\"?",
-          "answer": "Juego al béisbol"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "\"Que es el deporte más popular del mundo?\n\"",
-          "answer": "(el) Fútbol"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "¿Comó se dice \"horse riding\"?",
-          "answer": "La equitación"
+          "question": "TODO",
+          "answer": "TODO"
         },
         {
-          "question": "¿Comó se dice \"handball\"?",
-          "answer": "Balonmano"
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     }
@@ -133,12 +133,8 @@
     "title": "Reglas del concurso",
     "items": [
       {
-        "label": "Los jugadores",
-        "text": "Juegan dos personas. Escriban sus nombres antes de empezar."
-      },
-      {
-        "label": "El tablero",
-        "text": "Cada columna es una categoría. Las preguntas valen 100, 200, 300 puntos o más. ¡Cuantos más puntos, más difícil es la pregunta!"
+        "label": "Jugar",
+        "text": "Cada columna es una categoría. Las preguntas valen 100, 200, 300, 400, y 500 puntos."
       },
       {
         "label": "Elegir una casilla",
@@ -146,11 +142,11 @@
       },
       {
         "label": "Responder",
-        "text": "Se lee la pregunta en voz alta. El primer jugador que levanta la mano puede responder."
+        "text": "Para responder, levanta la mano."
       },
       {
         "label": "Tiempo",
-        "text": "Hay un minuto para responder cada pregunta. Cuando se acaba el tiempo, ya no se puede responder."
+        "text": "Hay un minuto para responder cada pregunta."
       },
       {
         "label": "Respuesta correcta",
@@ -158,15 +154,7 @@
       },
       {
         "label": "Respuesta incorrecta",
-        "text": "El jugador pierde esos puntos, y el otro jugador puede intentar responder."
-      },
-      {
-        "label": "Nadie sabe la respuesta",
-        "text": "Nadie gana ni pierde más puntos."
-      },
-      {
-        "label": "Fin del juego",
-        "text": "Cuando no quedan casillas, gana el jugador con más puntos. Si los dos tienen los mismos puntos, hay un empate."
+        "text": "El jugador pierde los puntos, y el otro jugador puede responder."
       }
     ],
     "tip": ""
