@@ -107,24 +107,24 @@
       "name": "Competición",
       "questions": [
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Qué significa 'Fútbol'\"?",
+          "answer": "Soccer/Football"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice 'I play baseball\"?",
+          "answer": "Juego al béisbol"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "Que es el deporte más popular del mundo?",
+          "answer": "El Fútbol"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice \"horse riding\"?",
+          "answer": "La equitación"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice \"handball\"?",
+          "answer": "Balonmano"
         }
       ]
     }
