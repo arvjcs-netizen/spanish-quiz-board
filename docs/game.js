@@ -195,6 +195,8 @@
     show($('timer-pause'), true);
     show($('timer-up'), false);
     show($('timer'), true);
+    hideHand();
+    $('hand-btn').disabled = false;
     drawTimer();
     timer.id = setInterval(() => {
       if (!timer.paused && drawTimer() <= 0) timeUp();
@@ -211,22 +213,78 @@
     $('timer').classList.add('expired');
     show($('timer-pause'), false);
     show($('timer-up'), true);
+    $('hand-btn').disabled = true; // the minute is over: no more answers
     beep();
   }
 
-  $('timer-pause').addEventListener('click', () => {
-    if (!timer.id) return;
-    if (timer.paused) {
-      timer.endsAt = Date.now() + timer.left * 1000;
-      timer.paused = false;
-    } else {
+  function setPaused(paused) {
+    if (!timer.id || timer.paused === paused) return;
+    if (paused) {
       timer.left = timeLeft();
       timer.paused = true;
+    } else {
+      timer.endsAt = Date.now() + timer.left * 1000;
+      timer.paused = false;
     }
     $('timer-pause').textContent = timer.paused ? 'Resume' : 'Pause';
     $('timer').classList.toggle('paused', timer.paused);
     drawTimer();
+  }
+
+  $('timer-pause').addEventListener('click', () => {
+    if (!timer.id || hand.id) return;
+    setPaused(!timer.paused);
   });
+
+  // ---------- hand raised: 5 seconds to respond ----------
+  // The 1-minute clock waits while the player responds, then carries on
+  // (so the other player can still raise their hand if the answer was wrong).
+  const HAND_SECONDS = 5;
+  const hand = { id: null, endsAt: 0, resume: false };
+
+  function drawHand() {
+    const left = Math.max(0, (hand.endsAt - Date.now()) / 1000);
+    $('hand-count').textContent = Math.ceil(left);
+    $('hand-fill').style.width = `${(left / HAND_SECONDS) * 100}%`;
+    return left;
+  }
+
+  function raiseHand() {
+    if (!timer.id) return; // time is up
+    if (!hand.id) hand.resume = !timer.paused; // remember whether the minute was running
+    stopHand();
+    setPaused(true);
+    $('timer-pause').disabled = true;
+    hand.endsAt = Date.now() + HAND_SECONDS * 1000;
+    $('hand').classList.remove('expired');
+    $('hand-msg').textContent = '¡Responde ya!';
+    show($('hand'), true);
+    drawHand();
+    hand.id = setInterval(() => {
+      if (drawHand() <= 0) handUp();
+    }, 100);
+  }
+
+  function handUp() {
+    stopHand();
+    $('hand').classList.add('expired');
+    $('hand-msg').textContent = '¡Se acabaron los 5 segundos!';
+    beep();
+    if (hand.resume) setPaused(false);
+  }
+
+  function stopHand() {
+    clearInterval(hand.id);
+    hand.id = null;
+    $('timer-pause').disabled = false;
+  }
+
+  function hideHand() {
+    stopHand();
+    show($('hand'), false);
+  }
+
+  $('hand-btn').addEventListener('click', raiseHand);
 
   // Browsers only allow sound after a click, so the audio is unlocked when a tile is clicked.
   function unlockAudio() {
@@ -275,11 +333,12 @@
     show($('question-view'), true);
     unlockAudio();
     startTimer();
-    $('reveal-btn').focus();
+    $('hand-btn').focus();
   }
 
   $('reveal-btn').addEventListener('click', () => {
     stopTimer();
+    hideHand();
     show($('timer'), false);
     renderJudge();
     setStage('judge');
@@ -287,6 +346,7 @@
 
   $('cancel-btn').addEventListener('click', () => {
     stopTimer();
+    hideHand();
     current = null;
     show($('question-view'), false);
   });

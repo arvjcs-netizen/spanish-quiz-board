@@ -227,6 +227,31 @@ a { color: var(--gold); }
 .timer.paused .timer-text { opacity: 0.55; animation: none; }
 .timer.expired .timer-text { animation: none; }
 .timer-up { margin-top: 0.5rem; font-size: 1.5rem; font-weight: 800; color: #ff9c9c; text-shadow: 2px 2px 0 #000; animation: shake 0.4s ease-in-out 2; }
+/* Hand raised: 5-second countdown */
+.btn-hand {
+  background: #2e9e5b;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 0.75rem 1.6rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+.btn-hand:hover:not(:disabled) { filter: brightness(1.1); }
+.btn-hand:disabled { opacity: 0.45; cursor: not-allowed; }
+.hand { width: min(320px, 80%); margin: -1rem 0 1.5rem; text-align: center; }
+.hand-count {
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #7dffb0;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 3px 3px 0 #000;
+  animation: pulse 1s ease-in-out infinite;
+}
+.hand-msg { margin-top: 0.2rem; font-size: 1.3rem; font-weight: 800; color: #fff; text-shadow: 2px 2px 0 #000; }
+.hand .timer-fill { background: #2e9e5b; transition: width 0.1s linear; }
+.hand.expired .hand-count { color: #ff8a8a; animation: none; }
+.hand.expired .hand-msg { color: #ff9c9c; animation: shake 0.4s ease-in-out 2; }
 @keyframes pulse { 50% { transform: scale(1.12); } }
 @keyframes shake {
   25% { transform: translateX(-6px); }

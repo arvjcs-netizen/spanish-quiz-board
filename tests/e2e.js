@@ -469,6 +469,51 @@ async function main() {
     check(left >= 59 && (await isHidden('#timer-up')), 'closing a question stops the timer; reopening starts fresh');
     await click('#cancel-btn');
 
+    // ---------- 9c. Hand raised: 5 seconds to respond ----------
+    console.log('\nHand raised');
+    await openTile(0, 2);
+    check(await isHidden('#hand'), 'no hand countdown until someone raises their hand');
+    check(!(await isHidden('#hand-btn')), 'Hand raised button shows with the question');
+    await advance(10);
+    await click('#hand-btn');
+    await new Promise((r) => setTimeout(r, 250));
+    check(!(await isHidden('#hand')) && (await text('#hand-count')) === '5', 'Hand raised starts a 5-second countdown');
+    check((await text('#hand-msg')) === '¡Responde ya!', 'tells the player to answer');
+    const minuteAtHand = await secsLeft();
+    check(await page.$eval('#timer-pause', (el) => el.disabled), 'Pause is disabled during the 5 seconds');
+    await shot('hand-raised');
+    await advance(3);
+    check((await text('#hand-count')) === '2', `counts down (3 s later: ${await text('#hand-count')})`);
+    check((await secsLeft()) === minuteAtHand, 'the 1-minute clock waits while the player responds');
+    await advance(3);
+    check((await text('#hand-count')) === '0' && (await text('#hand-msg')) === '¡Se acabaron los 5 segundos!', 'shows when the 5 seconds are up');
+    check(await page.$eval('#hand', (el) => el.classList.contains('expired')), 'countdown turns red when it runs out');
+    await shot('hand-up');
+    await advance(5);
+    left = await secsLeft();
+    check(left < minuteAtHand && left >= minuteAtHand - 6, `the 1-minute clock carries on afterwards (${minuteAtHand} → ${left} s)`);
+    await click('#hand-btn');
+    await new Promise((r) => setTimeout(r, 250));
+    check((await text('#hand-count')) === '5' && !(await page.$eval('#hand', (el) => el.classList.contains('expired'))),
+      'the other player can raise their hand for a fresh 5 seconds');
+    await click('#reveal-btn');
+    check(await isHidden('#hand'), 'showing the answer hides the hand countdown');
+    await click('#nobody-btn');
+    await click('#back-btn');
+
+    await openTile(1, 0);
+    await click('#timer-pause');
+    await click('#hand-btn');
+    await advance(6);
+    check((await text('#timer-pause')) === 'Resume', 'if the minute was paused, it stays paused after the 5 seconds');
+    await click('#timer-pause');
+    await advance(60);
+    check(await page.$eval('#hand-btn', (el) => el.disabled), 'Hand raised is disabled once the minute is up');
+    await click('#cancel-btn');
+    await openTile(1, 0);
+    check(await isHidden('#hand') && !(await page.$eval('#hand-btn', (el) => el.disabled)), 'next question starts with no hand countdown');
+    await click('#cancel-btn');
+
     // ---------- 10. Restore built-in ----------
     console.log('\nRestore built-in questions');
     await page.goto(`${BASE}/editor.html`, { waitUntil: 'networkidle0' });
