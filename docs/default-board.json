@@ -7,11 +7,11 @@
       "name": "Identidad",
       "questions": [
         {
-          "question": "¿Comó se conjuga ser en la forma de yo?",
+          "question": "¿Cómo se conjuga ser en la forma de yo?",
           "answer": "(Yo) Soy"
         },
         {
-          "question": "¿Comó se dice \"table\" en español?",
+          "question": "¿Cómo se dice \"table\" en español?",
           "answer": "(La) Mesa"
         },
         {
@@ -19,7 +19,7 @@
           "answer": "Argentina"
         },
         {
-          "question": "Llenar los espacios en blancos. Ella es ____ (French).",
+          "question": "Llena los espacios en blanco. Ella es ____ (French).",
           "answer": "Francesa"
         },
         {
@@ -32,7 +32,7 @@
       "name": "Relaciones",
       "questions": [
         {
-          "question": "¿Comó se llama la madre de Lee y Joss?",
+          "question": "¿Cómo se llama la madre de Lee y Joss?",
           "answer": "Robin"
         },
         {
@@ -41,15 +41,15 @@
         },
         {
           "question": "¿Qué es lo contrario de \"sociable\"?",
-          "answer": "Timido/a"
+          "answer": "Tímido/a"
         },
         {
-          "question": "¿Comó se dice \"lazy\"?",
+          "question": "¿Cómo se dice \"lazy\"?",
           "answer": "Vago/a"
         },
         {
-          "question": "¿Comó se dice \"he has short, curly, black hair\"?",
-          "answer": "Él tiene el pelo corto, rizado, y negro"
+          "question": "¿Cómo se dice \"he has short, curly, black hair\"?",
+          "answer": "Él tiene el pelo corto, rizado y negro"
         }
       ]
     },
@@ -57,15 +57,15 @@
       "name": "Hábitat",
       "questions": [
         {
-          "question": "¿Qué es más grande: una casa o una pisa?",
-          "answer": "Una pisa"
+          "question": "¿Qué es más grande: un pueblo o una ciudad?",
+          "answer": "Una ciudad"
         },
         {
           "question": "¿Qué significa \"la alfombra\"?",
           "answer": "Rug/Carpet"
         },
         {
-          "question": "¿Comó se dice \"to the left of\"?",
+          "question": "¿Cómo se dice \"to the left of\"?",
           "answer": "A la izquierda de"
         },
         {
@@ -73,16 +73,16 @@
           "answer": "Noon (o midday)"
         },
         {
-          "question": "¿Dondé está el barrio de la Concepción?",
+          "question": "¿Dónde está el barrio de la Concepción?",
           "answer": "Antigua"
         }
       ]
     },
     {
-      "name": "Habitos",
+      "name": "Hábitos",
       "questions": [
         {
-          "question": "¿Comó se dice \"I brush my teeth\"?",
+          "question": "¿Cómo se dice \"I brush my teeth\"?",
           "answer": "Me cepillo los dientes"
         },
         {
@@ -90,15 +90,15 @@
           "answer": "Almost always"
         },
         {
-          "question": "¿Verdad o falso: nuestro almuerzo empeza a las doce y veinte del mediodía?",
-          "answer": "Falso - Empeza a las doce y quarto"
+          "question": "¿Verdadero o falso? Nuestro almuerzo empeza a las doce y veinte de la tarde.",
+          "answer": "Falso - Empieza a las doce y cuarto"
         },
         {
-          "question": "¿Comó se dice \"lawyer\"?",
+          "question": "¿CoCómomó se dice \"lawyer\"?",
           "answer": "Abogado/a"
         },
         {
-          "question": "¿Comó se dice \"businesswoman\"?",
+          "question": "¿Cómo se dice \"businesswoman\"?",
           "answer": "Mujer de negocias"
         }
       ]
@@ -111,19 +111,19 @@
           "answer": "Soccer/Football"
         },
         {
-          "question": "¿Comó se dice 'I play baseball\"?",
+          "question": "¿Cómo se dice 'I play baseball\"?",
           "answer": "Juego al béisbol"
         },
         {
-          "question": "Que es el deporte más popular del mundo?",
+          "question": "¿Qué es el deporte más popular del mundo?",
           "answer": "El Fútbol"
         },
         {
-          "question": "¿Comó se dice \"horse riding\"?",
+          "question": "¿Cómo se dice \"horse riding\"?",
           "answer": "La equitación"
         },
         {
-          "question": "¿Comó se dice \"handball\"?",
+          "question": "¿Cómo se dice \"handball\"?",
           "answer": "Balonmano"
         }
       ]
