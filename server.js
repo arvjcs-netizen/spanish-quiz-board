@@ -6,7 +6,8 @@ const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'docs'); // also the folder GitHub Pages publishes
-const DEFAULT_FILE = path.join(PUBLIC_DIR, 'default-board.json');
+// The built-in board. The tests point this at their own fixed copy.
+const DEFAULT_FILE = process.env.DEFAULT_BOARD_FILE || path.join(PUBLIC_DIR, 'default-board.json');
 // The board you save in the editor. Can be overridden (the tests use a temp file).
 const BOARD_FILE = process.env.BOARD_FILE || path.join(__dirname, 'data', 'board.json');
 
@@ -174,7 +175,7 @@ function serveStatic(req, res, pathname) {
   if (pathname === '/') pathname = '/index.html';
   if (pathname === '/editor') pathname = '/editor.html';
 
-  const filePath = path.normalize(path.join(PUBLIC_DIR, pathname));
+  const filePath = pathname === '/default-board.json' ? DEFAULT_FILE : path.normalize(path.join(PUBLIC_DIR, pathname));
   if (!filePath.startsWith(PUBLIC_DIR + path.sep)) {
     res.writeHead(403);
     return res.end('Forbidden');

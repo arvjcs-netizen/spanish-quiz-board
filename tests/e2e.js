@@ -11,6 +11,8 @@ const PORT = 3123;
 const BASE = `http://localhost:${PORT}`;
 const SHOTS = path.join(__dirname, 'screenshots');
 const BOARD_FILE = path.join(os.tmpdir(), `quizboard-test-${Date.now()}.json`);
+// The tests use a fixed sample board, so publishing new questions never breaks them.
+const SAMPLE_BOARD = path.join(__dirname, 'sample-board.json');
 
 const BROWSERS = [
   process.env.BROWSER_PATH,
@@ -36,7 +38,7 @@ function check(cond, label) {
 
 async function startServer() {
   const proc = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-    env: { ...process.env, PORT: String(PORT), BOARD_FILE },
+    env: { ...process.env, PORT: String(PORT), BOARD_FILE, DEFAULT_BOARD_FILE: SAMPLE_BOARD },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   proc.stderr.on('data', (d) => process.stderr.write(`[server] ${d}`));
@@ -63,8 +65,11 @@ function startStaticServer() {
     const prefix = '/spanish-quiz-board/';
     const url = decodeURIComponent(req.url.split('?')[0]);
     if (!url.startsWith(prefix)) { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end('<h1>404</h1>'); }
-    const file = path.join(root, url.slice(prefix.length) || 'index.html');
-    if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+    const rel = url.slice(prefix.length) || 'index.html';
+    // The real repo has a locked key once publishing is set up; the tests start without one.
+    if (rel === 'publish-key.json') { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end('<h1>404</h1>'); }
+    const file = rel === 'default-board.json' ? SAMPLE_BOARD : path.join(root, rel);
+    if ((file !== SAMPLE_BOARD && !file.startsWith(root)) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
       res.writeHead(404, { 'Content-Type': 'text/html' });
       return res.end('<h1>404</h1>');
     }
