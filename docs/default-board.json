@@ -65,16 +65,16 @@
           "answer": "TODO"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
-        },
-        {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice \"to the left of\"?",
+          "answer": "A la izquierda de"
         },
         {
           "question": "¿Qué significa \"mediodía\"?",
           "answer": "Noon (o midday)"
+        },
+        {
+          "question": "TODO",
+          "answer": "TODO"
         }
       ]
     },
