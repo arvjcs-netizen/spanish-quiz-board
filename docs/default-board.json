@@ -36,20 +36,20 @@
           "answer": "Robin"
         },
         {
-          "question": "¿Qué significa padrastro?",
+          "question": "¿Qué significa \"padrastro\"?",
           "answer": "Stepfather"
         },
         {
-          "question": "¿Qué es lo contrario de sociable?",
+          "question": "¿Qué es lo contrario de \"sociable\"?",
           "answer": "Timido/a"
         },
         {
-          "question": "¿Comó se dice lazy?",
+          "question": "¿Comó se dice \"lazy\"?",
           "answer": "Vago/a"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice \"he has short, curly, black hair\"?",
+          "answer": "Él tiene el pelo corto, rizado, y negro"
         }
       ]
     },
@@ -73,7 +73,7 @@
           "answer": "TODO"
         },
         {
-          "question": "¿Qué significa mediodía?",
+          "question": "¿Qué significa \"mediodía\"?",
           "answer": "Noon (o midday)"
         }
       ]
