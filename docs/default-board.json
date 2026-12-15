@@ -1,5 +1,5 @@
 {
-  "title": "¡Español! Quiz Board",
+  "title": "Los Inteligentes",
   "rows": 5,
   "cols": 5,
   "categories": [
@@ -44,8 +44,8 @@
           "answer": "Timido/a"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice lazy?",
+          "answer": "Vago/a"
         },
         {
           "question": "TODO",
@@ -130,7 +130,7 @@
     }
   ],
   "rules": {
-    "title": "Reglas del juego",
+    "title": "Reglas del concurso",
     "items": [
       {
         "label": "Los jugadores",
@@ -169,6 +169,6 @@
         "text": "Cuando no quedan casillas, gana el jugador con más puntos. Si los dos tienen los mismos puntos, hay un empate."
       }
     ],
-    "tip": "Consejo: ¡intenten responder en español!"
+    "tip": ""
   }
 }
