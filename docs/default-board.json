@@ -107,24 +107,24 @@
       "name": "Competición",
       "questions": [
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Qué significa 'Fútbol'\"?",
+          "answer": "Soccer / Football (not american)"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice 'I play baseball\"?",
+          "answer": "Juego al béisbol"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "\"Que es el deporte más popular del mundo?\n\"",
+          "answer": "(el) Fútbol"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice \"horse riding\"?",
+          "answer": "La equitación"
         },
         {
-          "question": "TODO",
-          "answer": "TODO"
+          "question": "¿Comó se dice \"handball\"?",
+          "answer": "Balonmano"
         }
       ]
     }
@@ -138,7 +138,7 @@
       },
       {
         "label": "El tablero",
-        "text": "Cada columna es una categoría. Las preguntas valen 100, 200, 300, 400, y 500 puntos. ¡Cuantos más puntos, más difícil es la pregunta!"
+        "text": "Cada columna es una categoría. Las preguntas valen 100, 200, 300 puntos o más. ¡Cuantos más puntos, más difícil es la pregunta!"
       },
       {
         "label": "Elegir una casilla",
